@@ -1,0 +1,1581 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>طرح کسب‌وکار | تیم مهندسی و خدمات صنعتی</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #07111f;
+            --bg-soft: #0d1a2b;
+            --card: rgba(17, 32, 52, 0.72);
+            --card-solid: #102039;
+            --border: rgba(255,255,255,.09);
+            --text: #f4f7fb;
+            --muted: #9eafc4;
+            --primary: #5eead4;
+            --primary-dark: #14b8a6;
+            --blue: #60a5fa;
+            --purple: #a78bfa;
+            --orange: #fbbf24;
+            --danger: #fb7185;
+            --shadow: 0 20px 60px rgba(0,0,0,.25);
+            --radius: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Vazirmatn", sans-serif;
+            background:
+                radial-gradient(circle at 85% 5%, rgba(20,184,166,.14), transparent 28%),
+                radial-gradient(circle at 10% 25%, rgba(96,165,250,.10), transparent 25%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.9;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 40px));
+            margin: auto;
+        }
+
+        /* NAV */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(18px);
+            background: rgba(7,17,31,.72);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--primary), var(--blue));
+            color: #06121c;
+            font-weight: 900;
+        }
+
+        .brand small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 680px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            border: 1px solid rgba(94,234,212,.12);
+            left: -160px;
+            top: 80px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(94,234,212,.2);
+            background: rgba(94,234,212,.06);
+            color: var(--primary);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .eyebrow span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        h1 {
+            font-size: clamp(38px, 5vw, 68px);
+            line-height: 1.2;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
+        }
+
+        .gradient {
+            background: linear-gradient(100deg, var(--primary), var(--blue), var(--purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-description {
+            color: var(--muted);
+            font-size: 17px;
+            max-width: 680px;
+            line-height: 2.1;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #06121c;
+            border-color: transparent;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,.04);
+            color: var(--text);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* HERO VISUAL */
+        .hero-visual {
+            position: relative;
+        }
+
+        .dashboard {
+            background: linear-gradient(145deg, rgba(20,40,65,.9), rgba(9,24,40,.95));
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            transform: rotate(2deg);
+        }
+
+        .dashboard-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .dots i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #486078;
+        }
+
+        .dashboard-title {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .metric {
+            background: rgba(255,255,255,.035);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+        }
+
+        .metric-label {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .metric-value {
+            font-size: 25px;
+            font-weight: 800;
+            margin-top: 3px;
+        }
+
+        .metric-change {
+            font-size: 10px;
+            color: var(--primary);
+        }
+
+        .mini-chart {
+            height: 100px;
+            margin-top: 15px;
+            display: flex;
+            align-items: end;
+            gap: 8px;
+            padding: 15px;
+            border-radius: 16px;
+            background: rgba(255,255,255,.025);
+        }
+
+        .bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--primary-dark), var(--primary));
+            border-radius: 5px 5px 2px 2px;
+            opacity: .85;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 95px 0;
+        }
+
+        .section-header {
+            max-width: 700px;
+            margin-bottom: 45px;
+        }
+
+        .section-number {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-size: clamp(28px, 4vw, 43px);
+            line-height: 1.35;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--muted);
+        }
+
+        /* IDEA */
+        .idea-box {
+            padding: 35px;
+            border: 1px solid rgba(94,234,212,.15);
+            background: linear-gradient(135deg, rgba(94,234,212,.07), rgba(96,165,250,.04));
+            border-radius: var(--radius);
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .idea-box strong {
+            color: var(--primary);
+        }
+
+        /* TEAM */
+        .team {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .team-card {
+            position: relative;
+            padding: 28px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: .25s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(94,234,212,.25);
+        }
+
+        .team-card::before {
+            content: "";
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: var(--accent);
+            filter: blur(70px);
+            opacity: .12;
+            top: -50px;
+            left: -40px;
+        }
+
+        .team-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,.06);
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .team-card h3 {
+            font-size: 19px;
+            margin-bottom: 5px;
+        }
+
+        .team-role {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .team-card ul {
+            list-style: none;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .team-card li {
+            margin: 7px 0;
+        }
+
+        .team-card li::before {
+            content: "✓";
+            color: var(--accent);
+            margin-left: 7px;
+            font-weight: 800;
+        }
+
+        /* SERVICES */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .service {
+            padding: 27px;
+            background: rgba(255,255,255,.035);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+        }
+
+        .service-head {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 13px;
+        }
+
+        .service-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            background: rgba(96,165,250,.1);
+            color: var(--blue);
+        }
+
+        .service h3 {
+            font-size: 16px;
+        }
+
+        .service p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* FLOW */
+        .flow {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .flow-item {
+            position: relative;
+            text-align: center;
+            padding: 25px 10px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .flow-item:not(:last-child)::after {
+            content: "←";
+            position: absolute;
+            left: -14px;
+            top: 50%;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .flow-icon {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .flow-item strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .flow-item span {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        /* BUSINESS MODEL */
+        .business-model {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 18px;
+        }
+
+        .revenue-card {
+            padding: 30px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .revenue-card.featured {
+            background: linear-gradient(145deg, rgba(94,234,212,.1), rgba(96,165,250,.06));
+            border-color: rgba(94,234,212,.22);
+        }
+
+        .revenue-badge {
+            display: inline-block;
+            font-size: 10px;
+            padding: 5px 10px;
+            border-radius: 99px;
+            background: rgba(94,234,212,.1);
+            color: var(--primary);
+            margin-bottom: 18px;
+        }
+
+        .revenue-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            font-size: 23px;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+
+        .price small {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        .revenue-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* INVESTMENT */
+        .investment {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        .investment-total {
+            padding: 35px;
+            border-radius: var(--radius);
+            background: linear-gradient(145deg, #102d40, #0c1d31);
+            border: 1px solid rgba(94,234,212,.18);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .investment-total span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .investment-total strong {
+            font-size: 52px;
+            line-height: 1.2;
+            margin: 8px 0;
+            color: var(--primary);
+        }
+
+        .investment-total p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .budget {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .budget-row {
+            display: grid;
+            grid-template-columns: 1fr 100px;
+            padding: 15px 22px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .budget-row:last-child {
+            border-bottom: 0;
+        }
+
+        .budget-row span:last-child {
+            text-align: left;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* TARGET */
+        .targets {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .target {
+            text-align: center;
+            padding: 25px 15px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            border-radius: 20px;
+        }
+
+        .target strong {
+            display: block;
+            font-size: 30px;
+            color: var(--primary);
+        }
+
+        .target span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* ROADMAP */
+        .roadmap {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+        }
+
+        .roadmap::before {
+            content: "";
+            position: absolute;
+            top: 21px;
+            right: 7%;
+            left: 7%;
+            height: 1px;
+            background: linear-gradient(to left, var(--primary), var(--blue), var(--purple));
+            opacity: .35;
+        }
+
+        .phase {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .phase-dot {
+            width: 43px;
+            height: 43px;
+            margin: auto;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #102039;
+            border: 1px solid rgba(94,234,212,.35);
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .phase h4 {
+            margin-top: 14px;
+            font-size: 12px;
+        }
+
+        .phase p {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        /* VISION */
+        .vision {
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(94,234,212,.13), transparent 45%),
+                var(--card);
+            border: 1px solid var(--border);
+        }
+
+        .vision h2 {
+            max-width: 750px;
+            margin: 0 auto 18px;
+        }
+
+        .vision p {
+            max-width: 720px;
+            margin: auto;
+            color: var(--muted);
+        }
+
+        .quote {
+            margin-top: 30px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 35px 0;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 11px;
+            text-align: center;
+        }
+
+        /* PRINT */
+        @media print {
+            .nav,
+            .hero-actions {
+                display: none;
+            }
+
+            body {
+                background: white;
+                color: #111827;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 50px 0;
+            }
+
+            section {
+                padding: 45px 0;
+                page-break-inside: avoid;
+            }
+
+            .team-card,
+            .service,
+            .revenue-card,
+            .budget,
+            .target,
+            .vision,
+            .idea-box {
+                background: white;
+                color: #111827;
+                border: 1px solid #ddd;
+            }
+
+            .muted,
+            .section-header p,
+            .team-card ul,
+            .service p,
+            .revenue-card p,
+            .target span,
+            .phase p,
+            .investment-total p,
+            .investment-total span {
+                color: #555;
+            }
+
+            .gradient {
+                color: #087f72;
+                background: none;
+            }
+
+            .dashboard {
+                transform: none;
+                box-shadow: none;
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .hero-grid,
+            .investment {
+                grid-template-columns: 1fr;
+            }
+
+            .team,
+            .business-model {
+                grid-template-columns: 1fr;
+            }
+
+            .targets {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .flow {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .flow-item:not(:last-child)::after {
+                display: none;
+            }
+
+            .roadmap {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 25px;
+            }
+
+            .roadmap::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: min(100% - 24px, 1180px);
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 70px 0;
+            }
+
+            h1 {
+                letter-spacing: -1px;
+            }
+
+            .services,
+            .targets,
+            .flow,
+            .roadmap {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard {
+                transform: none;
+            }
+
+            .vision {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+    <div class="container nav-inner">
+
+        <div class="brand">
+            <div class="brand-icon">۳</div>
+            <div>
+                تیم مهندسی صنعتی
+                <small>طرح اولیه کسب‌وکار سه برادر</small>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="#idea">ایده</a>
+            <a href="#team">تیم</a>
+            <a href="#services">خدمات</a>
+            <a href="#business">مدل درآمد</a>
+            <a href="#investment">سرمایه</a>
+            <a href="#roadmap">نقشه راه</a>
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- HERO -->
+<header class="hero">
+    <div class="container hero-grid">
+
+        <div>
+            <div class="eyebrow">
+                <span></span>
+                طرح اولیه برای شروع یک کسب‌وکار مشترک
+            </div>
+
+            <h1>
+                سه تخصص،
+                <br>
+                <span class="gradient">یک کسب‌وکار صنعتی</span>
+            </h1>
+
+            <p class="hero-description">
+                ترکیب تجربه اداری، توانایی تعمیرات و دانش مهندسی و کیفیت
+                برای ایجاد یک تیم تخصصی که مسائل واقعی کارخانه‌ها را
+                از تشخیص تا اجرا حل می‌کند.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#idea" class="btn btn-primary">مشاهده طرح</a>
+                <a href="#investment" class="btn btn-secondary">مدل سرمایه‌گذاری</a>
+            </div>
+        </div>
+
+
+        <div class="hero-visual">
+
+            <div class="dashboard">
+
+                <div class="dashboard-top">
+                    <div class="dashboard-title">
+                        Industrial Business Dashboard
+                    </div>
+
+                    <div class="dots">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                    </div>
+                </div>
+
+                <div class="metric-grid">
+
+                    <div class="metric">
+                        <div class="metric-label">سرمایه اولیه</div>
+                        <div class="metric-value">۱۰۰M</div>
+                        <div class="metric-change">تومان</div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-label">اعضای مؤسس</div>
+                        <div class="metric-value">۳</div>
+                        <div class="metric-change">تخصص مکمل</div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-label">مدل شروع</div>
+                        <div class="metric-value">Part-time</div>
+                        <div class="metric-change">ریسک پایین</div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-label">هدف اولیه</div>
+                        <div class="metric-value">B2B</div>
+                        <div class="metric-change">مشتری صنعتی</div>
+                    </div>
+
+                </div>
+
+                <div class="mini-chart">
+                    <div class="bar" style="height:35%"></div>
+                    <div class="bar" style="height:45%"></div>
+                    <div class="bar" style="height:42%"></div>
+                    <div class="bar" style="height:60%"></div>
+                    <div class="bar" style="height:72%"></div>
+                    <div class="bar" style="height:83%"></div>
+                    <div class="bar" style="height:96%"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</header>
+
+
+<!-- IDEA -->
+<section id="idea">
+    <div class="container">
+
+        <div class="section-header">
+            <div class="section-number">01 / IDEA</div>
+            <h2>ایده کسب‌وکار</h2>
+            <p>
+                یک تیم صنعتی کوچک اما تخصصی که به‌جای فروش صرفاً «خدمات»،
+                حل مسئله و نتیجه قابل اندازه‌گیری را به کارخانه‌ها می‌فروشد.
+            </p>
+        </div>
+
+        <div class="idea-box">
+            هدف ما ایجاد یک
+            <strong>«تیم یکپارچه حل مسئله صنعتی»</strong>
+            است؛ تیمی که بتواند مشکلات فنی، تعمیراتی، کیفی و فرآیندی
+            یک کارخانه را از
+            <strong>تشخیص تا اجرا و ارزیابی نتیجه</strong>
+            مدیریت کند.
+        </div>
+
+    </div>
+</section>
+
+
+<!-- TEAM -->
+<section id="team">
+    <div class="container">
+
+        <div class="section-header">
+            <div class="section-number">02 / FOUNDERS</div>
+            <h2>سه نفر، سه تخصص مکمل</h2>
+            <p>
+                نقطه قوت اصلی ما سرمایه نیست؛ ترکیب مهارت‌هایی است که
+                معمولاً در سه مجموعه مختلف باید خریداری شوند.
+            </p>
+        </div>
+
+        <div class="team">
+
+            <div class="team-card" style="--accent:#60a5fa">
+
+                <div class="team-icon">📋</div>
+
+                <h3>برادر اول</h3>
+
+                <div class="team-role">
+                    مدیر بازرگانی و اداری
+                </div>
+
+                <ul>
+                    <li>امور اداری و سازمانی</li>
+                    <li>قراردادها و مناقصات</li>
+                    <li>خرید و تأمین</li>
+                    <li>مذاکره با مشتری</li>
+                    <li>پیگیری و وصول مطالبات</li>
+                    <li>امور مالی و اجرایی</li>
+                </ul>
+
+            </div>
+
+
+            <div class="team-card" style="--accent:#fbbf24">
+
+                <div class="team-icon">🔧</div>
+
+                <h3>برادر دوم</h3>
+
+                <div class="team-role">
+                    مدیر فنی و تعمیرات
+                </div>
+
+                <ul>
+                    <li>برق صنعتی</li>
+                    <li>مکانیک</li>
+                    <li>عیب‌یابی تجهیزات</li>
+                    <li>تعمیرات</li>
+                    <li>PM و نگهداری</li>
+                    <li>اجرای پروژه‌های فنی</li>
+                </ul>
+
+            </div>
+
+
+            <div class="team-card" style="--accent:#5eead4">
+
+                <div class="team-icon">⚙️</div>
+
+                <h3>برادر سوم</h3>
+
+                <div class="team-role">
+                    مدیر مهندسی و کیفیت
+                </div>
+
+                <ul>
+                    <li>متالورژی و مهندسی مواد</li>
+                    <li>QC / QA</li>
+                    <li>ISO و آزمایشگاه</li>
+                    <li>تحلیل خرابی و RCA</li>
+                    <li>بهبود فرآیند و کاهش ضایعات</li>
+                    <li>تحلیل داده و نرم‌افزار صنعتی</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- TARGET MARKET -->
+<section>
+    <div class="container">
+
+        <div class="section-header">
+            <div class="section-number">03 / MARKET</div>
+            <h2>مشتری ما چه کسی است؟</h2>
+            <p>
+                تمرکز اولیه روی صنایع تولیدی است که خرابی، توقف خط،
+                ضایعات یا مشکلات کیفیت برایشان هزینه مستقیم ایجاد می‌کند.
+            </p>
+        </div>
+
+        <div class="services">
+
+            <div class="service">
+                <div class="service-head">
+                    <div class="service-icon">🏭</div>
+                    <h3>فولاد و نورد</h3>
+                </div>
+                <p>
+                    خطوط نورد، اسیدشویی، گالوانیزه، رنگ، آنیلینگ،
+                    برش و خطوط تولید مرتبط.
+                </p>
+            </div>
+
+            <div class="service">
+                <div class="service-head">
+                    <div class="service-icon">🔩</div>
+                    <h3>لوله و پروفیل</h3>
+                </div>
+                <p>
+                    مشکلات تجهیزات، کیفیت محصول، تنظیمات خط،
+                    خرابی و کنترل فرآیند.
+                </p>
+            </div>
+
+            <div class="service">
+                <div class="service-head">
+                    <div class="service-icon">⚙️</div>
+                    <h3>صنایع فلزی</h3>
+                </div>
+                <p>
+                    قطعه‌سازی، ماشین‌کاری، عملیات حرارتی، پوشش‌دهی
+                    و فرآیندهای تولیدی.
+                </p>
+            </div>
+
+            <div class="service">
+                <div class="service-head">
+                    <div class="service-icon">🧪</div>
+                    <h3>واحدهای کیفیت و آزمایشگاه</h3>
+                </div>
+                <p>
+                    بهبود سیستم کیفیت، آزمایشگاه، ISO، تحلیل داده،
+                    مستندسازی و کاهش خطا.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SERVICES -->
+<section id="services">
+    <div class="container">
+
+        <div class="section-header">
+            <div class="section-number">04 / SERVICES</div>
+            <h2>چه چیزی می‌فروشیم؟</h2>
+            <p>
+                خدمات از پروژه‌های کوچک و کم‌ریسک شروع می‌شوند و
+                می‌توانند به قراردادهای ماهانه تبدیل شوند.
+            </p>
+        </div>
+
+        <div class="services">
+
+            <div class="service">
+                <div class="service-head">
+                    <div class="service-icon">🔍</div>
+                    <h3>عیب‌یابی صنعتی</h3>
+                </div>
+                <p>
+                    شناسایی مشکل، بررسی علت، تحلیل داده و ارائه گزارش
+                    فنی و مدیریتی.
+                </p>
+            </div>
+
+            <div class="service">
+                <div class="service-head">
+                    <div class="service-icon">🛠️</div>
+                    <h3>تعمیرات و PM</h3>
+                </div>
+                <p>
+                    تعمیرات برق و مکانیک، نگهداری پیشگیرانه و
+                    کاهش خرابی‌های تکرارشونده.
+                </p>
+            </div>
+
+            <div class="service">
+                <div class="service-head">
+                    <div class="service-icon">📉</div>
+                    <h3>کاهش ضایعات</h3>
+                </div>
+                <p>
+                    تحلیل علت ضایعات، اصلاح فرآیند و اندازه‌گیری
+                    اثر اقدامات اصلاحی.
+                </p>
+            </div>
+
+            <div class="service">
+                <div class="service-head">
+                    <div class="service-icon">🧬</div>
+                    <h3>مهندسی کیفیت و متالورژی</h3>
+                </div>
+                <p>
+                    QC/QA، متالورژی، تحلیل خرابی، آزمایشگاه،
+                    ISO و بهبود فرآیند.
+                </p>
+            </div>
+
+            <div class="service">
+                <div class="service-head">
+                    <div class="service-icon">📊</div>
+                    <h3>تحلیل داده صنعتی</h3>
+                </div>
+                <p>
+                    داشبورد، KPI، تحلیل خرابی، SPC و تبدیل داده‌های
+                    تولید به تصمیم مدیریتی.
+                </p>
+            </div>
+
+            <div class="service">
+                <div class="service-head">
+                    <div class="service-icon">💻</div>
+                    <h3>نرم‌افزار صنعتی</h3>
+                </div>
+                <p>
+                    طراحی ابزارهای اختصاصی برای مدیریت تعمیرات،
+                    کیفیت، آزمایشگاه و فرآیند.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SOLUTION FLOW -->
+<section>
+    <div class="container">
+
+        <div class="section-header">
+            <div class="section-number">05 / METHOD</div>
+            <h2>مدل حل مسئله</h2>
+            <p>
+                ما فقط گزارش نمی‌دهیم؛ مسئله را تا رسیدن به نتیجه دنبال می‌کنیم.
+            </p>
+        </div>
+
+        <div class="flow">
+
+            <div class="flow-item">
+                <div class="flow-icon">🔎</div>
+                <strong>تشخیص</strong>
+                <span>شناخت مشکل</span>
+            </div>
+
+            <div class="flow-item">
+                <div class="flow-icon">🧠</div>
+                <strong>تحلیل</strong>
+                <span>یافتن علت</span>
+            </div>
+
+            <div class="flow-item">
+                <div class="flow-icon">💡</div>
+                <strong>راهکار</strong>
+                <span>طراحی اصلاحات</span>
+            </div>
+
+            <div class="flow-item">
+                <div class="flow-icon">🛠️</div>
+                <strong>اجرا</strong>
+                <span>پیاده‌سازی</span>
+            </div>
+
+            <div class="flow-item">
+                <div class="flow-icon">📈</div>
+                <strong>نتیجه</strong>
+                <span>اندازه‌گیری اثر</span>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- BUSINESS MODEL -->
+<section id="business">
+    <div class="container">
+
+        <div class="section-header">
+            <div class="section-number">06 / REVENUE</div>
+            <h2>مدل درآمدی</h2>
+            <p>
+                هدف، حرکت از پروژه‌های کوچک به قراردادهای تکرارشونده است.
+            </p>
+        </div>
+
+        <div class="business-model">
+
+            <div class="revenue-card">
+
+                <span class="revenue-badge">ورود به بازار</span>
+
+                <h3>عیب‌یابی صنعتی</h3>
+
+                <p>
+                    بازدید، بررسی مشکل، تحلیل اولیه و ارائه گزارش
+                    مدیریتی و فنی.
+                </p>
+
+                <div class="price">
+                    ۵ تا ۱۵ میلیون
+                    <small>تومان</small>
+                </div>
+
+                <p>
+                    مناسب برای شروع ارتباط با مشتری و ایجاد اعتماد.
+                </p>
+
+            </div>
+
+
+            <div class="revenue-card">
+
+                <span class="revenue-badge">پروژه‌ای</span>
+
+                <h3>پروژه مهندسی</h3>
+
+                <p>
+                    کاهش ضایعات، کاهش توقف خط، اصلاح فرآیند،
+                    تعمیرات و بهینه‌سازی.
+                </p>
+
+                <div class="price">
+                    ۲۰ تا ۸۰ میلیون
+                    <small>تومان</small>
+                </div>
+
+                <p>
+                    درآمد بالاتر و ایجاد نمونه‌کار قابل ارائه.
+                </p>
+
+            </div>
+
+
+            <div class="revenue-card featured">
+
+                <span class="revenue-badge">هدف اصلی</span>
+
+                <h3>قرارداد ماهانه</h3>
+
+                <p>
+                    ارائه خدمات فنی، تعمیرات، کیفیت و بهبود
+                    به‌صورت برون‌سپاری‌شده.
+                </p>
+
+                <div class="price">
+                    ۳۰ تا ۱۰۰+
+                    <small>میلیون تومان / ماه</small>
+                </div>
+
+                <p>
+                    ایجاد درآمد تکرارشونده و پایدار.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- INVESTMENT -->
+<section id="investment">
+    <div class="container">
+
+        <div class="section-header">
+            <div class="section-number">07 / INVESTMENT</div>
+            <h2>سرمایه شروع</h2>
+            <p>
+                سرمایه اولیه ۱۰۰ میلیون تومان است؛ با تمرکز روی ابزار،
+                بازاریابی و سرمایه در گردش.
+            </p>
+        </div>
+
+        <div class="investment">
+
+            <div class="investment-total">
+                <span>سرمایه پیشنهادی شروع</span>
+
+                <strong>۱۰۰M</strong>
+
+                <p>
+                    تومان — شروع پاره‌وقت، بدون دفتر مستقل و بدون
+                    سرمایه‌گذاری سنگین.
+                </p>
+            </div>
+
+            <div class="budget">
+
+                <div class="budget-row">
+                    <span>ثبت شرکت و امور حقوقی</span>
+                    <span>۱۰ م</span>
+                </div>
+
+                <div class="budget-row">
+                    <span>سایت، برند و کاتالوگ</span>
+                    <span>۷ م</span>
+                </div>
+
+                <div class="budget-row">
+                    <span>ابزار تعمیرات و برق</span>
+                    <span>۳۰ م</span>
+                </div>
+
+                <div class="budget-row">
+                    <span>تجهیزات اندازه‌گیری</span>
+                    <span>۱۵ م</span>
+                </div>
+
+                <div class="budget-row">
+                    <span>بازاریابی و رفت‌وآمد</span>
+                    <span>۱۰ م</span>
+                </div>
+
+                <div class="budget-row">
+                    <span>نرم‌افزار و زیرساخت</span>
+                    <span>۳ م</span>
+                </div>
+
+                <div class="budget-row">
+                    <span>سرمایه در گردش</span>
+                    <span>۲۵ م</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- TARGETS -->
+<section>
+    <div class="container">
+
+        <div class="section-header">
+            <div class="section-number">08 / TARGETS</div>
+            <h2>هدف ۶ ماه اول</h2>
+            <p>
+                در شش ماه اول، هدف اصلی اثبات مدل کسب‌وکار است؛
+                نه بزرگ‌نمایی درآمد.
+            </p>
+        </div>
+
+        <div class="targets">
+
+            <div class="target">
+                <strong>۳۰</strong>
+                <span>مشتری بالقوه شناسایی‌شده</span>
+            </div>
+
+            <div class="target">
+                <strong>۵+</strong>
+                <span>پروژه موفق</span>
+            </div>
+
+            <div class="target">
+                <strong>۲+</strong>
+                <span>قرارداد ماهانه</span>
+            </div>
+
+            <div class="target">
+                <strong>۳</strong>
+                <span>نمونه‌کار قابل ارائه</span>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ROADMAP -->
+<section id="roadmap">
+    <div class="container">
+
+        <div class="section-header">
+            <div class="section-number">09 / ROADMAP</div>
+            <h2>نقشه راه ۶ ماهه</h2>
+        </div>
+
+        <div class="roadmap">
+
+            <div class="phase">
+                <div class="phase-dot">۱</div>
+                <h4>ماه اول</h4>
+                <p>برند، خدمات، سایت و مشتریان هدف</p>
+            </div>
+
+            <div class="phase">
+                <div class="phase-dot">۲</div>
+                <h4>ماه دوم</h4>
+                <p>مذاکره و بازدید صنعتی</p>
+            </div>
+
+            <div class="phase">
+                <div class="phase-dot">۳</div>
+                <h4>ماه سوم</h4>
+                <p>اولین پروژه پولی</p>
+            </div>
+
+            <div class="phase">
+                <div class="phase-dot">۴</div>
+                <h4>ماه چهارم</h4>
+                <p>اولین قرارداد ماهانه</p>
+            </div>
+
+            <div class="phase">
+                <div class="phase-dot">۵</div>
+                <h4>ماه پنجم</h4>
+                <p>دو مشتری فعال</p>
+            </div>
+
+            <div class="phase">
+                <div class="phase-dot">۶</div>
+                <h4>ماه ششم</h4>
+                <p>تصمیم برای توسعه</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- VISION -->
+<section>
+    <div class="container">
+
+        <div class="vision">
+
+            <div class="section-number">10 / VISION</div>
+
+            <h2>
+                از یک تیم سه‌نفره
+                <span class="gradient">تا یک مجموعه صنعتی</span>
+            </h2>
+
+            <p>
+                مسیر رشد شرکت می‌تواند از خدمات فنی شروع شود،
+                به قراردادهای صنعتی برسد و در ادامه با استفاده از
+                توانایی نرم‌افزاری و تجربه صنعتی، به تولید محصولات
+                دیجیتال برای کارخانه‌ها توسعه پیدا کند.
+            </p>
+
+            <div class="quote">
+                «مشکل را پیدا می‌کنیم، راهکار می‌دهیم، اجرا می‌کنیم.»
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        طرح اولیه کسب‌وکار سه برادر — نسخه پیشنهادی برای بررسی و تصمیم‌گیری
+    </div>
+</footer>
+
+
+</body>
+</html>
